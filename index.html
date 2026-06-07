@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Gallery - CodeAlpha</title>
+    <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Segoe UI', sans-serif; background: #121212; color: #fff; padding: 20px; }
+    h1 { text-align: center; margin: 30px 0; color: #00ffcc; }
+    .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 15px; }
+    .gallery img { width: 100%; height: 250px; object-fit: cover; border-radius: 12px; cursor: pointer; transition: all 0.4s; }
+    .gallery img:hover { transform: scale(1.08); box-shadow: 0 10px 20px rgba(0, 255, 204, 0.3); }
+    .lightbox { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.9); align-items: center; justify-content: center; z-index: 1000; }
+    .lightbox img { max-width: 90%; max-height: 90%; border-radius: 12px; }
+    .close { position: absolute; top: 20px; right: 30px; font-size: 40px; cursor: pointer; color: #fff; }
+    .nav-btn { position: absolute; top: 50%; font-size: 40px; color: #fff; cursor: pointer; background: rgba(0,0,0,0.5); padding: 10px 15px; border-radius: 50%; }
+    .prev { left: 20px; }
+    .next { right: 20px; }
+  </style>
+</head>
+<body>
+  <h1>Image Gallery</h1>
+  <div class="gallery" id="gallery"></div>
+
+  <div class="lightbox" id="lightbox">
+    <span class="close" onclick="closeLightbox()">×</span>
+    <span class="nav-btn prev" onclick="prevImage()">‹</span>
+    <img id="lightbox-img" src="" alt="">
+    <span class="nav-btn next" onclick="nextImage()">›</span>
+  </div>
+
+  <script>
+    const images = [
+      "https://picsum.photos/800/600?random=1", "https://picsum.photos/800/600?random=2",
+      "https://picsum.photos/800/600?random=3", "https://picsum.photos/800/600?random=4",
+      "https://picsum.photos/800/600?random=5", "https://picsum.photos/800/600?random=6",
+      "https://picsum.photos/800/600?random=7", "https://picsum.photos/800/600?random=8"
+    ];
+
+    let currentIndex = 0;
+    const gallery = document.getElementById('gallery');
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+
+    images.forEach((src, index) => {
+      const img = document.createElement('img');
+      img.src = src;
+      img.onclick = () => showLightbox(index);
+      gallery.appendChild(img);
+    });
+
+    function showLightbox(index) {
+      currentIndex = index;
+      lightboxImg.src = images[currentIndex];
+      lightbox.style.display = 'flex';
+    }
+
+    function closeLightbox() {
+      lightbox.style.display = 'none';
+    }
+
+    function prevImage() {
+      currentIndex = (currentIndex - 1 + images.length) % images.length;
+      lightboxImg.src = images[currentIndex];
+    }
+
+    function nextImage() {
+      currentIndex = (currentIndex + 1) % images.length;
+      lightboxImg.src = images[currentIndex];
+    }
+
+    // Keyboard support
+    document.addEventListener('keydown', e => {
+      if (lightbox.style.display === 'flex') {
+        if (e.key === 'Escape') closeLightbox();
+        if (e.key === 'ArrowLeft') prevImage();
+        if (e.key === 'ArrowRight') nextImage();
+      }
+    });
+  </script>
+</body>
+</html>
+</body>
+</html>
